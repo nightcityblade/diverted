@@ -8,7 +8,15 @@ Let's say you want to select the current function and indent region, this leaves
 
 * Before
 
+#+HTML: <img src="https://raw.githubusercontent.com/xenodium/diverted/main/demo/before.gif"/>
+
+Notice how point is left at the top of the screen after pressing TAB to indent region.
+
 * After
+
+#+HTML: <img src="https://raw.githubusercontent.com/xenodium/diverted/main/demo/after.gif"/>
+
+Notice how point is left where it was prior to selecting the functoin and pressing TAB to indent region.
 
 * Setup
 
