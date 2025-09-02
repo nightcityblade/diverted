@@ -1,0 +1,36 @@
+👉 [[https://github.com/sponsors/xenodium][Support this work via GitHub Sponsors]]
+
+* diverted.el
+
+Identify temporary diversions and automatically return to original point location.
+
+Let's say you want to select the current function and indent region, this leaves your point in an unintended location. You likely wanted your point in the location becore selecting the current function. Diverted helps identify those scenarios and brings point back to your intended location.
+
+* Before
+
+* After
+
+* Setup
+
+1. Load package
+
+   #+begin_src emacs-lisp :lexical no
+     (require 'diverted)
+   #+end_src
+
+
+2. Identify diversions and provide a breadcrumb to get back.
+
+   #+begin_src emacs-lisp :lexical no
+     (add-to-list 'diverted-events
+                  (make-diverted-event :from 'er/expand-region
+                                       :to 'indent-for-tab-command
+                                       :breadcrumb (lambda ()
+                                                     (diverted--pop-to-mark-command 2))))
+   #+end_src
+
+3. Enable `diverted-mode'
+
+   #+begin_src emacs-lisp :lexical no
+     (diverted-mode +1)
+   #+end_src
